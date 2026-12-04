@@ -1,0 +1,14 @@
+.chat-auth{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:12px;margin-bottom:20px;font-size:14px}
+.chat-auth small{display:block;color:var(--muted);margin-top:7px;font-size:12px}
+.chat-auth button,.chat-refresh,.chat-warning button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;background:var(--active);color:var(--accent);border:1px solid var(--line);padding:10px 12px;border-radius:8px;font-size:13px}
+.chat-refresh{margin-left:auto}.chat-status{padding:12px 20px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.chat-warning,.chat-error{padding:12px 16px;margin:10px 0;border-radius:8px;font-size:13px;line-height:1.7;overflow-wrap:anywhere;background:var(--active);color:var(--accent)}
+.chat-error{border:1px solid #d66b6b;color:var(--text)}.conversation>.chat-warning,.conversation>.chat-error{margin:8px 14px}
+.chat-warning button{margin-top:8px}.live-conversation{min-height:500px;max-height:80vh;max-height:80dvh}
+.live-conversation .messages{overflow-y:auto;min-height:120px;overscroll-behavior:contain}
+.message>div{min-width:0}.message p{white-space:pre-wrap;overflow-wrap:anywhere}.message time{display:inline-block}.message-role{font-size:10px;color:var(--accent);margin-left:8px}.own-message .avatar{background:var(--active);color:var(--accent)}
+.live-composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;flex-shrink:0}
+.chat-input-label{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.live-composer textarea{width:100%;min-width:0;resize:vertical;max-height:160px;min-height:60px;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:8px;padding:12px;font:inherit;font-size:14px}
+.live-composer button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:60px;min-height:44px}
+@media(max-width:520px){.chat-auth{align-items:stretch}.chat-auth button{width:100%}.live-conversation{max-height:90vh;max-height:90dvh}.chat-status span{display:block}}

@@ -1,0 +1,13 @@
+.panel{margin:22px 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:14px;min-width:0}
+.panel summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-weight:600;color:var(--accent)}
+.note{font-size:13px;color:var(--muted);line-height:1.7}
+.form{display:flex;flex-direction:column;gap:14px}.form label{display:flex;flex-direction:column;gap:8px}
+.form input,.form select,.form textarea{min-height:44px;width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text);font:inherit}
+.actions,.dialogActions{display:flex;flex-wrap:wrap;gap:10px}
+.panel button,.dialog button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--active);color:var(--accent);font:inherit}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7;max-height:320px;overflow:auto;background:var(--surface2);border-radius:8px;padding:12px}
+.dialog{width:min(94vw,620px);max-height:90vh;max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);padding:24px;box-shadow:0 20px 100px #0008}
+.dialog::backdrop{background:#080910ba}.dialogHeader{display:flex;align-items:center;gap:10px}.dialogHeader>svg{flex-shrink:0;color:var(--accent)}.dialogHeader h2{font-size:20px;margin:0;line-height:1.5}.dialogHeader button{margin-left:auto;flex-shrink:0}
+.dialog>p{font-size:14px;line-height:1.7}.details dt{font-size:12px;color:var(--muted);margin-top:16px}.details dd{margin:6px 0;overflow-wrap:anywhere;font-size:15px}.messagePreview{white-space:pre-wrap;background:var(--surface2);padding:14px;border-radius:8px;max-height:35vh;overflow:auto}
+.dialogActions{justify-content:flex-end;margin-top:24px}
+@media(max-width:520px){.dialog{padding:18px}.dialogHeader h2{font-size:17px}.actions button{width:100%}.panel{padding:14px}}

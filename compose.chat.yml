@@ -1,0 +1,11 @@
+services:
+  chat-mongo:
+    image: mongo:7
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - chat-mongo-data:/data/db
+
+volumes:
+  chat-mongo-data:
