@@ -1,0 +1,8 @@
+.media-posts { margin-block: 2rem; padding: 1.5rem; border: 1px solid #68748a; border-radius: 16px; }
+.media-posts form, .media-posts label { display: grid; gap: .75rem; }
+.media-posts form { max-width: 36rem; margin-block: 1rem; }
+.media-posts input, .media-posts textarea, .media-posts button { font: inherit; padding: .75rem; max-width: 100%; }
+.media-posts textarea { min-height: 5rem; color: #132033; background: #fff; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 1rem; margin-top: 1rem; }
+.media-grid img { width: 100%; height: 240px; object-fit: contain; border-radius: 12px; background: #172032; }
+.media-grid p { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -5,7 +5,9 @@
   "type": "module",
   "workspaces": [
     "client",
-    "server"
+    "server",
+    "mcp",
+    "qa"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -19,14 +21,32 @@
     "test": "node --test client/tests/*.test.js server/tests/*.test.js",
     "start": "npm run start -w server",
     "seed": "npm run seed -w server",
-    "test:integration": "npm run test:integration -w server"
+    "test:integration": "npm run test:integration -w server",
+    "mcp:build": "npm run build -w mcp",
+    "mcp:test": "npm test -w mcp",
+    "mcp:stdio": "node mcp/dist/stdio.js",
+    "mcp:http": "node mcp/dist/http.js",
+    "qa:build": "npm run build -w qa",
+    "qa:test": "npm test -w qa",
+    "qa:local": "node qa/dist/local.js",
+    "qa:agent": "node qa/dist/cli.js",
+    "typecheck": "npm run typecheck -w mcp && npm run typecheck -w qa",
+    "test:unit": "vitest run",
+    "test:contracts": "node --test mcp/dist/tests/*.test.js qa/dist/tests/*.test.js",
+    "test:e2e": "playwright test",
+    "build:all": "npm run mcp:build && npm run qa:build && npm run build",
+    "check:local": "npm run typecheck && npm run lint && npm run test:unit && npm test && npm run build:all && npm run test:contracts && npm run test:integration"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
+    "@playwright/test": "1.66.1",
     "concurrently": "^9.2.1",
     "eslint": "^9.39.0",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0"
+    "globals": "^16.5.0",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2",
+    "yaml": "2.8.3"
   }
 }

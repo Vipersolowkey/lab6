@@ -6,6 +6,7 @@ import { useChatAuth } from './features/chat/AuthContext';
 import WebMcpProvider from './features/webmcp/WebMcpProvider';
 import Evidence from './features/evidence/Evidence';
 import Reels from './features/reels/Reels';
+import MediaPosts from './features/media/MediaPosts';
 
 const sections = [
   { id: 'reels', title: 'Reels', Icon: Clapperboard },
@@ -33,7 +34,7 @@ function AccountProfile() {
 }
 function MainContent() {
   const { activeTab, theme } = useAppState();
-  return <main id="main" className={activeTab === 'reels' ? 'reels-main' : undefined}><header className="topbar"><span>Cộng đồng <ChevronRight size={14}/><strong>{sections.find(item => item.id === activeTab).title}</strong></span><span className="theme-status">{theme === 'dark' ? 'Giao diện tối' : 'Giao diện sáng'}<span className="separator">/</span> GUILDSPACE</span></header><div className="content">{activeTab === 'reels' ? <Reels/> : activeTab === 'evidence' ? <Evidence/> : <Chat/>}<footer>guildspace <span>Không gian dành cho những người yêu game.</span><span>Lab 5 · Exercise 0.1 / 0.2 / 1.1 / 1.2 / 2.1 / 2.2 / 3.1 / 3.2</span></footer></div></main>;
+  return <main id="main" className={activeTab === 'reels' ? 'reels-main' : undefined}><header className="topbar"><span>Cộng đồng <ChevronRight size={14}/><strong>{sections.find(item => item.id === activeTab).title}</strong></span><span className="theme-status">{theme === 'dark' ? 'Giao diện tối' : 'Giao diện sáng'}<span className="separator">/</span> GUILDSPACE</span></header><div className="content">{activeTab === 'reels' ? <Reels/> : activeTab === 'evidence' ? <><Evidence/><MediaPosts/></> : <Chat/>}<footer>guildspace <span>Không gian dành cho những người yêu game.</span><span>Lab 5 · Exercise 0.1 / 0.2 / 1.1 / 1.2 / 2.1 / 2.2 / 3.1 / 3.2</span></footer></div></main>;
 }
 export default function App() {
   return <ChatAuthProvider><WebMcpProvider><div className="app-shell"><Sidebar/><MainContent/></div></WebMcpProvider></ChatAuthProvider>;

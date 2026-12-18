@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "guildspace-dev": {
+      "command": "node",
+      "args": [
+        "D:/New folder/mcp/dist/stdio.js"
+      ],
+      "env": {
+        "MCP_WORKSPACE_ROOT": "D:/New folder"
+      }
+    }
+  }
+}

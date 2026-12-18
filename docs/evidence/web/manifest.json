@@ -1,0 +1,61 @@
+{
+  "capturedAt": "2026-12-18T08:38:59.672Z",
+  "method": "Playwright Chromium, actual SPA and isolated test harness",
+  "cloud": "Firebase and S3 are test doubles; MongoDB is temporary and real",
+  "screenshots": [
+    {
+      "file": "01-evidence.png",
+      "caption": "SPA thực - Evidence, danh sách clip mẫu và phân trang.",
+      "url": "http://127.0.0.1:59653/full.html",
+      "viewport": {
+        "width": 1366,
+        "height": 960
+      }
+    },
+    {
+      "file": "02-evidence-filter.png",
+      "caption": "SPA thực - lọc VALORANT và tự điều chỉnh trang.",
+      "url": "http://127.0.0.1:59653/full.html",
+      "viewport": {
+        "width": 1366,
+        "height": 960
+      }
+    },
+    {
+      "file": "03-chat.png",
+      "caption": "SPA thực - Chat chỉ xem dữ liệu mẫu, chưa đăng nhập Firebase.",
+      "url": "http://127.0.0.1:59653/full.html",
+      "viewport": {
+        "width": 1366,
+        "height": 960
+      }
+    },
+    {
+      "file": "04-reels-sample.png",
+      "caption": "SPA thực - Reels chế độ mẫu. Media ngoài mạng bị chặn; ảnh poster là minh họa local.",
+      "url": "http://127.0.0.1:59653/full.html",
+      "viewport": {
+        "width": 1366,
+        "height": 960
+      }
+    },
+    {
+      "file": "05-upload-success.png",
+      "caption": "Harness dùng component/API thật - upload, xác minh WebP và lưu MongoDB tạm. Auth/storage là test doubles.",
+      "url": "http://127.0.0.1:59653/",
+      "viewport": {
+        "width": 1366,
+        "height": 960
+      }
+    },
+    {
+      "file": "06-upload-rejected.png",
+      "caption": "Harness thật - từ chối SVG, hiển thị lỗi thay vì thành công giả.",
+      "url": "http://127.0.0.1:59653/",
+      "viewport": {
+        "width": 1366,
+        "height": 960
+      }
+    }
+  ]
+}

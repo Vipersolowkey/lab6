@@ -7,3 +7,15 @@ dist/
 coverage/
 .DS_Store
 *service-account*.json
+
+# QA browser evidence is generated locally; share only reviewed sanitized outputs.
+qa/artifacts/
+
+# CI/browser outputs
+reports/
+test-results/
+playwright-report/
+e2e/artifacts/
+
+# PDF rendering intermediates
+tmp/pdfs/

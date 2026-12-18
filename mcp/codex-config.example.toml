@@ -1,0 +1,12 @@
+# Merge this section into your host config; do not replace unrelated settings.
+[mcp_servers.guildspace_dev]
+command = "node"
+args = ["D:/New folder/mcp/dist/stdio.js"]
+
+[mcp_servers.guildspace_dev.env]
+MCP_WORKSPACE_ROOT = "D:/New folder"
+
+# Alternative HTTP connection (start listener first; use one transport at a time):
+# [mcp_servers.guildspace_dev_http]
+# url = "http://127.0.0.1:3102/mcp"
+# bearer_token_env_var = "MCP_HTTP_TOKEN"

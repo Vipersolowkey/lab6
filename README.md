@@ -1,3 +1,54 @@
+## Bản bàn giao PDF và ảnh web
+
+- **[Tải báo cáo PDF Lab 6](output/pdf/Guildspace-Lab6-Report.pdf)**: tổng hợp 6 bài, nguồn số liệu và ảnh web thật.
+- [Cuộc trò chuyện tham chiếu](https://chatgpt.com/s/cx_6b24ef5d224c819198498ef82ad98daf) do người dùng cung cấp.
+- [Ảnh Evidence, Chat, Reels và media](docs/evidence/web/manifest.json), chụp bằng Playwright trên môi trường local.
+- Repo: https://github.com/Vipersolowkey/guildspace-lab5
+
+Tạo lại PDF: `python scripts/build_lab6_pdf.py` (reportlab, pypdf, Pillow; font Arial trên Windows).
+Chụp lại ảnh: `node e2e/capture-report.mjs`; ảnh upload dùng auth/storage test doubles và MongoDB tạm.
+Không trình bày ảnh harness như đăng nhập Firebase hoặc upload S3 production thật.
+
+# Guildspace · Lab 6 hoàn thiện bài 1.1–3.2
+
+Báo cáo hiện tại: **[docs/lab6-report.md](docs/lab6-report.md)**. Nghiên cứu kỹ năng và nguồn số liệu:
+**[docs/career-skills.md](docs/career-skills.md)**. Hướng dẫn agent: [AGENTS.md](AGENTS.md).
+
+Đã thêm CI PR, TypeScript/ESLint JS+TS, Vitest và Playwright E2E không cần secret cloud;
+sửa thiếu aria-busy và có regression test. Chạy `npm ci`, `npm run check:local`,
+`npx playwright install chromium`, `npm run test:e2e`.
+Chưa xác minh GitHub Actions run của workflow mới; branch protection không thay đổi và chưa xác minh.
+Các mục bên dưới là lịch sử triển khai; trạng thái mới nhất và giới hạn nằm trong báo cáo tổng hợp.
+
+## Lab 6 · Agent QA (bài 2.2)
+
+Đã có **[qa/README.md](qa/README.md)**: AI SDK ToolLoopAgent, kết nối custom MCP + Playwright MCP +
+Chrome DevTools MCP, budget 20 bước/180 giây, chế độ check/propose và human approval trước apply.
+Chạy local: `npm run mcp:build`, `npm run qa:build`, `npm run qa:local -- --propose`.
+**[Bằng chứng chạy thật](qa/EVIDENCE.md)** có screenshot, snapshot, network, trace và demo trước/sau
+trên source tạm với approval host mô phỏng. Model từ xa chưa chạy vì thiếu OPENAI_API_KEY.
+Đã đạt 8 tests QA, 7 tests MCP, 44 tests app, 4 integration tests, lint/build.
+
+## Lab 6 · Custom MCP server (bài 2.1)
+
+Đã có package **[mcp/](mcp/README.md)** TypeScript strict với 5 tool project_info/read_source/
+search_source/propose_patch/apply_patch; hỗ trợ stdio và HTTP local dùng SDK v2/spec 2026-07-28.
+Ghi source yêu cầu người dùng duyệt digest ở CLI riêng; MCP không tự cấp approval.
+Build/test: `npm run mcp:build`, `npm run mcp:test` (7 tests). Demo: `node mcp/dist/demo.js --preview`
+sau khi đặt MCP_WORKSPACE_ROOT. Xem [hướng dẫn kết nối và demo đầy đủ](mcp/README.md).
+
+# Lab 6 · Direct media upload (bài 1.1, 1.2)
+
+Đã bổ sung AWS S3 signed POST, quarantine riêng tư, xác minh và tái mã hóa ảnh,
+lưu Post MongoDB và giao diện **Evidence → Chia sẻ ảnh** dùng Firebase Auth có sẵn.
+Hướng dẫn kiến trúc, cấu hình IAM/CORS, chạy và giới hạn: **[docs/LAB6_MEDIA.md](docs/LAB6_MEDIA.md)**.
+
+Kiểm tra đạt: lint, build, 44 tests và 4 integration tests (MongoDB thật cách ly; S3/Firebase mock).
+Cloud S3/Firebase và browser E2E chưa được xác minh. Có advisory dependency còn lại;
+Mongoose 8 được giữ theo đề, kết nối DB hiện yêu cầu mongodb:// host list không có timeoutMS.
+Không có GridFS trong source Lab 5 để di chuyển dữ liệu. Nội dung Lab 5 bên dưới là lịch sử,
+các số liệu kiểm thử và giới hạn upload cũ được thay bằng phần Lab 6 này.
+
 # Guildspace · Lab 5
 
 ## Exercise 3.1, 3.2 và kết quả rà soát cuối

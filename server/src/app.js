@@ -3,7 +3,8 @@ import cors from 'cors';
 import { clips, rooms } from '../../shared/sampleData.js';
 import { createReelsRouter } from './routes/reels.js';
 import { createChatRouter } from './routes/chat.js';
-export function createApp({ reels, chat } = {}) {
+import { createMediaRouter } from './routes/media.js';
+export function createApp({ reels, chat, media } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
@@ -16,6 +17,7 @@ export function createApp({ reels, chat } = {}) {
     if (!room) return res.status(404).json({ error: 'Room not found' });
     res.json({ data: room.messages, mode: 'sample' });
   });
+  app.use('/api/v2/media', createMediaRouter(media));
   app.use('/api/v2/reels', createReelsRouter(reels));
   app.use('/api/v2/chat', createChatRouter(chat));
   app.use((_req, res) => res.status(404).json({ error: 'Endpoint not found' }));
@@ -23,7 +25,7 @@ export function createApp({ reels, chat } = {}) {
   // Do not return driver messages, connection strings, or stack traces.
   app.use((error, _req, res, _next) => {
     const status = error.status >= 400 && error.status < 500 ? error.status : 500;
-    res.status(status).json({ error: status === 500 ? 'Internal server error' : 'Invalid request' });
+    res.status(status).json({ error: status === 500 ? 'Internal server error' : (error.publicMessage || 'Invalid request') });
   });
   return app;
 }

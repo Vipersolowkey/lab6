@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "guildspace-source": {
+      "command": "node",
+      "args": [
+        "D:/New folder/mcp/dist/stdio.js"
+      ],
+      "env": {
+        "MCP_WORKSPACE_ROOT": "D:/New folder"
+      }
+    },
+    "playwright-qa": {
+      "command": "node",
+      "args": [
+        "D:/New folder/node_modules/@playwright/mcp/cli.js",
+        "--cdp-endpoint",
+        "http://127.0.0.1:9222",
+        "--output-dir",
+        "D:/New folder/qa/artifacts/manual",
+        "--ignore-roots"
+      ],
+      "cwd": "D:/New folder/qa/artifacts/manual"
+    },
+    "chrome-devtools-qa": {
+      "command": "node",
+      "args": [
+        "D:/New folder/node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+        "--browserUrl",
+        "http://127.0.0.1:9222",
+        "--workspace",
+        "D:/New folder/qa/artifacts/manual",
+        "--no-usage-statistics"
+      ]
+    }
+  }
+}

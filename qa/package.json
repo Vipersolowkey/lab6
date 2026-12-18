@@ -1,0 +1,31 @@
+{
+  "name": "guildspace-qa-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "local": "node dist/local.js",
+    "agent": "node dist/cli.js",
+    "demo:test": "node dist/demo-host-test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.140",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@playwright/mcp": "0.0.88",
+    "ai": "7.1.14",
+    "chrome-devtools-mcp": "1.17.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "mongodb-memory-server": "^10.4.3",
+    "mongoose": "^8.24.15",
+    "sharp": "^0.35.6",
+    "typescript": "7.1.2",
+    "vite": "^8.4.4"
+  }
+}
